@@ -80,7 +80,7 @@
         modules = [
           ({ pkgs, ... }: {
             system.stateVersion = "24.05"; # Keep whatever stateVersion your existing nix-on-droid.nix had
-            user.shell = "${pkgs.zsh}/bin/zsh";
+            # user.shell = "${pkgs.zsh}/bin/zsh";
 
             home-manager = {
               useGlobalPkgs = true;
