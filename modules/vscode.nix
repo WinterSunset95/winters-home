@@ -8,6 +8,7 @@
 
     # Install extensions from nixpkgs
     profiles.default = {
+      # mutableUserSettings = true;
       extensions = with pkgs.vscode-extensions; [
         bbenoist.nix           # Nix language support
         asvetliakov.vscode-neovim
@@ -16,6 +17,11 @@
         tauri-apps.tauri-vscode
         ms-vsliveshare.vsliveshare
         rust-lang.rust-analyzer
+        prettier.prettier-vscode
+        bradlc.vscode-tailwindcss
+        dbaeumer.vscode-eslint
+        christian-kohler.npm-intellisense
+        eamodio.gitlens
       ];
 
       # Declare user settings JSON declaratively
@@ -25,6 +31,10 @@
         "editor.minimap.enabled" = false;
         "telemetry.telemetryLevel" = "off"; # Disable telemetry
         "update.mode" = "none";
+        "extensions.experimental.affinity" = {
+          "asvetliakov.vscode-neovim" = 1;
+        };
+        "npm.packageManager" = "pnpm";
       };
 
       # Keybindings configuration

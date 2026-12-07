@@ -1,0 +1,19 @@
+{ config, pkgs, ... }:
+
+{
+  imports = [
+    ./zsh.nix
+    ./tmux.nix
+    ./shell_tools.nix
+    ./neovim.nix
+  ];
+
+  programs.home-manager.enable = true;
+
+  programs.direnv = {
+    enable = true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
+}
