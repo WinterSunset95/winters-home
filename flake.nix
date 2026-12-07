@@ -14,12 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-on-droid = {
-      url = "github:nix-community/nix-on-droid";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-    
     # Desktop-only inputs
     nixcord = {
       url = "github:kaylorben/nixcord";
@@ -32,9 +26,18 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     nsticky.url = "github:lonerOrz/nsticky";
     cava-bg.url = "github:leriart/cava-bg";
+
+    nix-on-droid = {
+      url = "github:nix-community/nix-on-droid/release-24.05";
+    };
+    home-manager-droid = {
+      url = "github:nix-community/home-manager/release-24.05";
+      inputs.nixpkgs.follows = "nix-on-droid/nixpkgs";
+    };
+    
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
+  outputs = { self, nixpkgs, home-manager, nix-on-droid, home-manager-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
     let
       mkHome = system: modules:
         home-manager.lib.homeManagerConfiguration {
@@ -72,15 +75,17 @@
         ./hosts/droid.nix
       ];
 
+      # Phone Profile (Nix-on-Droid aarch64)
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
-          pkgs = import nixpkgs {
+        pkgs = import nix-on-droid.inputs.nixpkgs {
           system = "aarch64-linux";
           config.allowUnfree = true;
         };
+        home-manager-path = home-manager-droid.outPath;
         modules = [
           ({ pkgs, ... }: {
-            system.stateVersion = "24.05"; # Keep whatever stateVersion your existing nix-on-droid.nix had
-            # user.shell = "${pkgs.zsh}/bin/zsh";
+            system.stateVersion = "24.05";
+            user.shell = "${pkgs.zsh}/bin/zsh";
 
             home-manager = {
               useGlobalPkgs = true;
