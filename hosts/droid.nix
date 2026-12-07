@@ -6,5 +6,5 @@
     ../modules/cli-shared.nix
   ];
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "24.05";
 }
