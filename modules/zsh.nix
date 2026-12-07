@@ -16,6 +16,7 @@
       ll = "ls -la";
       update-sys = "sudo nixos-rebuild switch --flake .#trix";
       update-home = "home-manager switch --flake .#autumn";
+      update-steven = "home-manager switch --flake .#steven";
     };
 
     oh-my-zsh = {
