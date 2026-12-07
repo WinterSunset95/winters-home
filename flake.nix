@@ -34,7 +34,7 @@
     cava-bg.url = "github:leriart/cava-bg";
   };
 
-  outputs = { self, nixpkgs, home-manager, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
+  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
     let
       mkHome = system: modules:
         home-manager.lib.homeManagerConfiguration {
@@ -71,5 +71,25 @@
       homeConfigurations."droid" = mkHome "aarch64-linux" [
         ./hosts/droid.nix
       ];
+
+      nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
+          pkgs = import nixpkgs {
+          system = "aarch64-linux";
+          config.allowUnfree = true;
+        };
+        modules = [
+          ({ pkgs, ... }: {
+            system.stateVersion = "24.05"; # Keep whatever stateVersion your existing nix-on-droid.nix had
+            user.shell = "${pkgs.zsh}/bin/zsh";
+
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
+              config = import ./hosts/droid.nix;
+            };
+          })
+        ];
+      };
     };
 }
