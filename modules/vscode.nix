@@ -36,7 +36,8 @@
         };
         "npm.packageManager" = "pnpm";
         "vscode-neovim.neovimExecutablePaths.linux" = "${pkgs.neovim}/bin/nvim";
-        "vscode-neovim.ctrlKeysForInsertMode" = false;
+        "vscode-neovim.ctrlKeysForInsertMode" = [];
+        "svelte.enable-ts-plugin" = true;
       };
 
       # Keybindings configuration
@@ -45,6 +46,11 @@
           key = "ctrl+c";
           command = "editor.action.clipboardCopyAction";
           when = "editorTextFocus";
+        }
+        {
+          key = "j j";
+          command = "vscode-neovim.escape";
+          when = "editorTextFocus && neovim.mode == insert";
         }
       ];
     };
