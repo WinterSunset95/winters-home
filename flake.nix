@@ -84,8 +84,11 @@
         home-manager-path = home-manager-droid.outPath;
         modules = [
           ({ pkgs, ... }: {
-            system.stateVersion = "24.05";
+
+            system.stateVersion = "24.05"; # Keep whatever stateVersion your existing nix-on-droid.nix had
             user.shell = "${pkgs.zsh}/bin/zsh";
+
+            nix.package = pkgs.nixVersions.nix_2_18;
 
             home-manager = {
               useGlobalPkgs = true;
