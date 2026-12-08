@@ -28,4 +28,20 @@
       pkgs.gh-dash
     ];
   };
+
+  programs.ssh = {
+    enable = true;
+    settings = {
+      "*" = {
+        AddKeysToAgent = "yes";
+        ServerAliveInterval = 60;
+      };
+      # "my-server" = {
+      #   hostname = "192.168.1.50";
+      #   user = "alice";
+      #   port = 2222;
+      #   identityFile = "~/.ssh/id_ed25519";
+      # };
+    };
+  };
 }
