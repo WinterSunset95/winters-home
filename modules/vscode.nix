@@ -35,6 +35,8 @@
           "asvetliakov.vscode-neovim" = 1;
         };
         "npm.packageManager" = "pnpm";
+        "vscode-neovim.neovimExecutablePaths.linux" = "${pkgs.neovim}/bin/nvim";
+        "vscode-neovim.ctrlKeysForInsertMode" = false;
       };
 
       # Keybindings configuration
