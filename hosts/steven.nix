@@ -12,10 +12,10 @@
     ../modules/theme.nix
     ../modules/kitty.nix
     ../modules/media.nix
-    ../modules/email.nix
+    # ../modules/email.nix
     ../modules/qol.nix
     ../modules/minecraft.nix
-    ../modules/auth.nix
+    # ../modules/auth.nix
     ../modules/ai_tools.nix
     ../modules/hacking.nix
   ];

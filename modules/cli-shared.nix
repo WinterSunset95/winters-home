@@ -6,6 +6,9 @@
     ./tmux.nix
     ./shell_tools.nix
     ./neovim.nix
+    ./auth.nix
+    ./email.nix
+    ./git.nix
   ];
 
   programs.home-manager.enable = true;
