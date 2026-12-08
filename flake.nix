@@ -77,18 +77,19 @@
 
       # Phone Profile (Nix-on-Droid aarch64)
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
-        pkgs = import nix-on-droid.inputs.nixpkgs {
+        # pkgs = import nix-on-droid.inputs.nixpkgs {
+        pkgs = import nixpkgs {
           system = "aarch64-linux";
           config.allowUnfree = true;
         };
-        home-manager-path = home-manager-droid.outPath;
+        home-manager-path = home-manager.outPath;
         modules = [
           ({ pkgs, ... }: {
 
             system.stateVersion = "24.05"; # Keep whatever stateVersion your existing nix-on-droid.nix had
             user.shell = "${pkgs.zsh}/bin/zsh";
 
-            nix.package = pkgs.nixVersions.nix_2_18;
+            nix.package = (import nix-on-droid.inputs.nixpkgs { system = "aarch64-linux"; }).nix;
 
             home-manager = {
               useGlobalPkgs = true;
