@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -15,8 +15,7 @@
     shellAliases = {
       ll = "ls -la";
       update-sys = "sudo nixos-rebuild switch --flake .#trix";
-      update-home = "home-manager switch --flake .#autumn";
-      update-steven = "home-manager switch --flake .#steven";
+      update-home = "home-manager switch --flake ${config.home.homeDirectory}/.config/home-manager#${config.home.username}";
     };
 
     oh-my-zsh = {

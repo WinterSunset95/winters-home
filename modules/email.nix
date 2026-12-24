@@ -44,7 +44,10 @@ in
     programs.mbsync.enable = true;
     programs.msmtp.enable = true;
 
-    services.imapnotify.enable = true;
+    services.imapnotify = {
+      enable = true;
+      path = [ pkgs.pass pkgs.gnupg ];
+    };
 
     accounts.email.accounts = lib.mapAttrs (name: acc: {
       inherit (acc) primary address realName;

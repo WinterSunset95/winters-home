@@ -31,6 +31,36 @@
       address = "redacted@gmail.com";
       realName = "Redacted User";
     };
+
+    thenicsman = {
+      address = "thenicsman@gmail.com";
+      realName = "ThenicsMan";
+    };
+
+    nauatlau = {
+      address = "nauatlau@gmail.com";
+      realName = "Naua Tlau";
+    };
+
+    redacted = {
+      address = "redacted@gmail.com";
+      realName = "Redacted User";
+    };
+
+    redacted = {
+      address = "redacted@gmail.com";
+      realName = "Redacted User";
+    };
+
+    redacted = {
+      address = "redacted@gmail.com";
+      realName = "Redacted User";
+    };
+
+    redacted = {
+      address = "redacted@gmail.com";
+      realName = "Redacted User";
+    };
   };
 
   home.stateVersion = "26.05";
