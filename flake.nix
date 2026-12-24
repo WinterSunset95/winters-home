@@ -32,11 +32,18 @@
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid/release-24.05";
     };
-    
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
+  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs:
     let
+      desktopModules = [
+        noctalia.homeModules.default
+        nixcord.homeModules.nixcord
+        catppuccin.homeModules.catppuccin
+        nsticky.homeModules.default
+        cava-bg.homeManagerModules.cava-bg
+      ];
+
       mkHome = system: modules:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
@@ -46,28 +53,30 @@
           extraSpecialArgs = { inherit inputs; };
           inherit modules;
         };
+
+      homeModules = {
+        autumn = {
+          imports = [ ./hosts/autumn.nix ] ++ desktopModules;
+        };
+        steven = {
+          imports = [ ./hosts/steven.nix ] ++ desktopModules;
+        };
+      };
     in
     {
-      nixpkgs.config.allowUnfree = true;
+      # Exposed for downstream/private wrapper flakes
+      lib = {
+        inherit mkHome;
+      };
+      inherit homeModules;
 
-      # Desktop Profile
+      # Desktop Profiles
       homeConfigurations."autumn" = mkHome "x86_64-linux" [
-        ./hosts/autumn.nix
-        noctalia.homeModules.default
-        nixcord.homeModules.nixcord
-        catppuccin.homeModules.catppuccin
-        nsticky.homeModules.default
-        cava-bg.homeManagerModules.cava-bg
+        homeModules.autumn
       ];
 
-      # Desktop Profile
       homeConfigurations."steven" = mkHome "x86_64-linux" [
-        ./hosts/steven.nix
-        noctalia.homeModules.default
-        nixcord.homeModules.nixcord
-        catppuccin.homeModules.catppuccin
-        nsticky.homeModules.default
-        cava-bg.homeManagerModules.cava-bg
+        homeModules.steven
       ];
 
       # Phone / Nix-on-Droid Profile
@@ -77,7 +86,6 @@
 
       # Phone Profile (Nix-on-Droid aarch64)
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
-        # pkgs = import nix-on-droid.inputs.nixpkgs {
         pkgs = import nixpkgs {
           system = "aarch64-linux";
           config.allowUnfree = true;
@@ -85,8 +93,7 @@
         home-manager-path = home-manager.outPath;
         modules = [
           ({ pkgs, ... }: {
-
-            system.stateVersion = "24.05"; # Keep whatever stateVersion your existing nix-on-droid.nix had
+            system.stateVersion = "24.05";
             user.shell = "${pkgs.zsh}/bin/zsh";
 
             nix.package = (import nix-on-droid.inputs.nixpkgs { system = "aarch64-linux"; }).nix;
@@ -102,3 +109,4 @@
       };
     };
 }
+
