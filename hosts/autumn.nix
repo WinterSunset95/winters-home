@@ -16,7 +16,6 @@
     ../modules/ai_tools.nix
     ../modules/hacking.nix
     ../modules/email.nix
-    "${inputs.wallys-privates}/email.nix"
   ];
 
   home.username = "autumn";
