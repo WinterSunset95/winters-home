@@ -1,21 +1,58 @@
-{ config, pkgs, ... }: {
-  programs.neomutt.enable = true;
-  programs.mbsync.enable = true;
-  programs.msmtp.enable = true;
+{ config, lib, pkgs, ... }:
+let
+  cfg = config.my.email;
+in
+{
+  options.my.email.accounts = lib.mkOption {
+    type = lib.types.attrsOf (
+      lib.types.submodule ({ name, ... }: {
+        options = {
+          primary = lib.mkOption {
+            type = lib.types.bool;
+            default = false;
+          };
+          address = lib.mkOption {
+            type = lib.types.str;
+          };
+          userName = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+          };
+          realName = lib.mkOption {
+            type = lib.types.str;
+          };
+          passPath = lib.mkOption {
+            type = lib.types.str;
+            default = "Email/${name}";
+          };
+          imapHost = lib.mkOption {
+            type = lib.types.str;
+            default = "imap.gmail.com";
+          };
+          smtpHost = lib.mkOption {
+            type = lib.types.str;
+            default = "smtp.gmail.com";
+          };
+        };
+      })
+    );
+    default = { };
+  };
 
-  services.imapnotify.enable = true;
+  config = lib.mkIf (cfg.accounts != { }) {
+    programs.neomutt.enable = true;
+    programs.mbsync.enable = true;
+    programs.msmtp.enable = true;
 
-  accounts.email.accounts = { 
-    wintersunset95 = {
-      primary = true;
-      address = "wintersunset95@gmail.com";
-      userName = "wintersunset95@gmail.com";
-      realName = "Mark L F Tlau";
+    services.imapnotify.enable = true;
 
-      passwordCommand = "pass Email/wintersunset95";
+    accounts.email.accounts = lib.mapAttrs (name: acc: {
+      inherit (acc) primary address realName;
+      userName = if acc.userName != null then acc.userName else acc.address;
+      passwordCommand = "pass ${acc.passPath}";
 
-      imap.host = "imap.gmail.com";
-      smtp.host = "smtp.gmail.com";
+      imap.host = acc.imapHost;
+      smtp.host = acc.smtpHost;
 
       mbsync = {
         enable = true;
@@ -29,35 +66,9 @@
       imapnotify = {
         enable = true;
         boxes = [ "Inbox" ];
-        onNotify = "${pkgs.isync}/bin/mbsync wintersunset95";
-        onNotifyPost = "${pkgs.libnotify}/bin/notify-send 'New Email: wintersunset95@gmail.com' 'Check Neomutt.'";
+        onNotify = "${pkgs.isync}/bin/mbsync ${name}";
+        onNotifyPost = "${pkgs.libnotify}/bin/notify-send 'New Email: ${acc.address}' 'Check Neomutt.'";
       };
-    };
-    redacted = {
-      address = "redacted@gmail.com";
-      userName = "redacted@gmail.com";
-      realName = "Redacted User";
-
-      passwordCommand = "pass Email/redacted";
-
-      imap.host = "imap.gmail.com";
-      smtp.host = "smtp.gmail.com";
-
-      mbsync = {
-        enable = true;
-        create = "both";
-        expunge = "both";
-      };
-
-      msmtp.enable = true;
-      neomutt.enable = true;
-
-      imapnotify = {
-        enable = true;
-        boxes = [ "Inbox" ];
-        onNotify = "${pkgs.isync}/bin/mbsync redacted";
-        onNotifyPost = "${pkgs.libnotify}/bin/notify-send 'New Email: redacted@gmail.com' 'Check Neomutt.'";
-      };
-    };
+    }) cfg.accounts;
   };
 }

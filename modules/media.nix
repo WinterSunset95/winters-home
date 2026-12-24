@@ -9,6 +9,14 @@
     enable = true;
   };
   home.packages = with pkgs; [
-   vlc
+    vlc
+    grayjay
+    freetube
+    spotify
+    spotify-player
+    playerctl
+    stremio-linux-shell
+
+    beeper
   ];
 }

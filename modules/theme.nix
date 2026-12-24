@@ -1,4 +1,15 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }: {
+
+  programs.nsticky.enable = true;
+
+  catppuccin = {
+    enable = true;
+    autoEnable = true;
+    flavor = "mocha";
+    accent = "red";
+    cursors.enable = true;
+  };
+
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
@@ -41,4 +52,9 @@
     gtk.enable = true;
     x11.enable = true;
   };
+
+  # External Window Manager Configs
+  xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/niri";
+  xdg.configFile."awesome".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/awesome";
+
 }

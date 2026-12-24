@@ -19,10 +19,12 @@
       url = "github:kaylorben/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     nsticky.url = "github:lonerOrz/nsticky";
     cava-bg.url = "github:leriart/cava-bg";
@@ -30,14 +32,10 @@
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid/release-24.05";
     };
-    home-manager-droid = {
-      url = "github:nix-community/home-manager/release-24.05";
-      inputs.nixpkgs.follows = "nix-on-droid/nixpkgs";
-    };
     
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-on-droid, home-manager-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
+  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs: 
     let
       mkHome = system: modules:
         home-manager.lib.homeManagerConfiguration {
@@ -50,6 +48,8 @@
         };
     in
     {
+      nixpkgs.config.allowUnfree = true;
+
       # Desktop Profile
       homeConfigurations."autumn" = mkHome "x86_64-linux" [
         ./hosts/autumn.nix

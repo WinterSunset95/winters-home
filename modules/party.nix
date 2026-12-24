@@ -1,4 +1,5 @@
 { pkgs, config, ... }: {
+
   programs.cava-bg = {
     enable = true;
 

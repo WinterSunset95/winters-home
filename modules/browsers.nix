@@ -1,4 +1,5 @@
-{
+{ pkgs, ... }: {
+
   programs.qutebrowser = {
     enable = true;
     settings = {
@@ -82,6 +83,12 @@
     commandLineArgs = [
       "--enable-features=UseOzonePlatform"
       "--ozone-platform=wayland"
+    ];
+  };
+  programs.brave-origin  = {
+    enable = true;
+    nativeMessagingHosts = with pkgs; [
+      keepassxc
     ];
   };
 }
