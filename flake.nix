@@ -14,6 +14,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    wallys-privates = {
+      url = "git+ssh://git@github.com/WinterSunset95/wallys-privates.git?ref=master";
+      flake = false;
+    };
+
     # Desktop-only inputs
     nixcord = {
       url = "github:kaylorben/nixcord";

@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   imports = [
     ../modules/cli-shared.nix
@@ -15,6 +16,7 @@
     ../modules/ai_tools.nix
     ../modules/hacking.nix
     ../modules/email.nix
+    "${inputs.wallys-privates}/email.nix"
   ];
 
   home.username = "autumn";
@@ -24,12 +26,7 @@
     wintersunset95 = {
       primary = true;
       address = "wintersunset95@gmail.com";
-      realName = "Mark L F Tlau";
-    };
-
-    redacted = {
-      address = "redacted@gmail.com";
-      realName = "Redacted User";
+      realName = "Winter Sunset";
     };
 
     thenicsman = {
@@ -40,26 +37,6 @@
     nauatlau = {
       address = "nauatlau@gmail.com";
       realName = "Naua Tlau";
-    };
-
-    redacted = {
-      address = "redacted@gmail.com";
-      realName = "Redacted User";
-    };
-
-    redacted = {
-      address = "redacted@gmail.com";
-      realName = "Redacted User";
-    };
-
-    redacted = {
-      address = "redacted@gmail.com";
-      realName = "Redacted User";
-    };
-
-    redacted = {
-      address = "redacted@gmail.com";
-      realName = "Redacted User";
     };
   };
 
