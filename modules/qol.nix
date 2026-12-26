@@ -3,8 +3,8 @@
     nemo-with-extensions
     nemo-fileroller
 
-    proton-vpn
-    proton-vpn-cli
+    # proton-vpn
+    # proton-vpn-cli
 
     wireguard-tools
 
