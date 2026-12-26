@@ -28,13 +28,14 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     nsticky.url = "github:lonerOrz/nsticky";
     cava-bg.url = "github:leriart/cava-bg";
+    matugen.url = "github:InioX/Matugen";
 
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, matugen, ... }@inputs:
     let
       lib = nixpkgs.lib;
       supportedSystems = [ "x86_64-linux" "aarch64-linux" ];
@@ -59,6 +60,7 @@
           catppuccin.homeModules.catppuccin
           nsticky.homeModules.default
           cava-bg.homeManagerModules.cava-bg
+          matugen.nixosModules.default
         ];
         my.preset = lib.mkDefault "desktop";
       };
