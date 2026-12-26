@@ -114,6 +114,8 @@
         users = userModules;
       };
 
+      homeConfigurations = lib.mapAttrs (_: mod: mkHome "x86_64-linux" [ mod ]) userModules;
+
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
         pkgs = import nixpkgs {
           system = "aarch64-linux";
@@ -174,9 +176,9 @@
                   ${openssh}/bin/ssh-keygen -t ed25519 -f "$SSHD_DIR/ssh_host_ed25519_key" -N ""
                 fi
 
-                exec ${openssh}/bin/sshd -D -e \
+                exec ${openssh}/bin/sshd -f /dev/null -D -e \
                   -o "HostKey=$SSHD_DIR/ssh_host_ed25519_key" \
-                  -o "Port=8022" \
+                  -o "Port=8023" \
                   -o "PidFile=none" \
                   -o "StrictModes=no" \
                   -o "PubkeyAuthentication=yes" \
@@ -184,6 +186,7 @@
                   -o "KbdInteractiveAuthentication=no" \
                   -o "UsePAM=no"
               '')
+
             ];
           })
         ];
