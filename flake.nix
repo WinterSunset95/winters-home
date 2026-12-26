@@ -118,12 +118,21 @@
         pkgs = import nixpkgs {
           system = "aarch64-linux";
           config.allowUnfree = true;
+          overlays = [ nix-on-droid.overlays.default ];
         };
         home-manager-path = home-manager.outPath;
         modules = [
           ({ pkgs, ... }: {
+            environment.etcBackupExtension = ".bak";
             system.stateVersion = "24.05";
+            time.timeZone = "Asia/Kolkata";
             user.shell = "${pkgs.zsh}/bin/zsh";
+
+            android-integration = {
+              termux-setup-storage.enable = true;
+              termux-wake-lock.enable = true;
+              termux-wake-unlock.enable = true;
+            };
 
             nix = {
               package = (import nix-on-droid.inputs.nixpkgs { system = "aarch64-linux"; }).nix;
@@ -135,6 +144,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              backupFileExtension = "hm-bak";
               extraSpecialArgs = { inherit inputs; };
               config = import ./hosts/droid.nix;
             };
