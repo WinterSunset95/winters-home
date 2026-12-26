@@ -1,4 +1,12 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  chromium = pkgs.chromium;
+in
+{
+  programs.zapfast = {
+    enable = true;
+  };
+
   programs.nixcord = {
     enable = true;
     
@@ -24,6 +32,7 @@
       };
     };
   };
+
   xdg.desktopEntries = {
     vesktop = {
       name = "Discord";
@@ -52,6 +61,32 @@
         StartupWMClass = "Vesktop";
         Keywords = "discord;vencord;electron;chat";
         Version = "1.5";
+      };
+    };
+    "Instagram (PWA)" = {
+      name = "Instagram";
+      comment = "Instagram Web App";
+      exec = "${chromium}/bin/chromium --app=https://www.instagram.com --user-data-dir=${config.home.homeDirectory}/.local/share/chromium-instagram";
+      icon = "instagram";
+      terminal = false;
+      type = "Application";
+      categories = [ "Network" "InstantMessaging" "Chat" ];
+      # WM_CLASS for proper window grouping (GNOME, etc.)
+      settings = {
+        StartupWMClass = "instagram";
+      };
+    };
+    "WhatsApp (PWA)" = {
+      name = "WhatsApp";
+      comment = "WhatsApp Web App";
+      exec = "${chromium}/bin/chromium --app=https://web.whatsapp.com --user-data-dir=${config.home.homeDirectory}/.local/share/chrommium-whatsapp";
+      icon = "whatsapp";
+      terminal = false;
+      type = "Application";
+      categories = [ "Network" "InstantMessaging" "Chat" ];
+      # WM_CLASS for proper window grouping (GNOME, etc.)
+      settings = {
+        StartupWMClass = "whatsapp";
       };
     };
   };

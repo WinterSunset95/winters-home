@@ -77,11 +77,11 @@
   programs.chromium = {
     enable = true;
     extensions = [
-      # uBlock Origin
-      "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+      # uBlock Origin Lite
+      # "cjpalhdlnbpafiamejdnhcphjbkeiagm"
+      "ddkjiahejlhfcafbddmgiahcphecmpfh"
     ];
     commandLineArgs = [
-      "--enable-features=UseOzonePlatform"
       "--ozone-platform=wayland"
     ];
   };

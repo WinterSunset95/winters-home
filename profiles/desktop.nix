@@ -2,11 +2,11 @@
   imports = [
     ../modules/cli-shared.nix
     ../modules/browsers.nix
+    ../modules/socials/social.nix
     ../modules/vscode.nix
     ../modules/performance.nix
     ../modules/party.nix
     ../modules/noctalia.nix
-    ../modules/discord.nix
     ../modules/theme.nix
     ../modules/kitty.nix
     ../modules/media.nix
