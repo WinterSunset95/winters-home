@@ -1,4 +1,5 @@
-{ pkgs, config, ... }: {
+{ config, lib, pkgs, ... }:
+lib.mkIf config.my.features.desktop.enable {
   home.packages = with pkgs; [
     (pkgs.writeShellScriptBin "resource-jail" ''
       CPU="100%"

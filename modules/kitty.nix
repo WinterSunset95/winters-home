@@ -1,4 +1,5 @@
-{ config, pkgs, ... }: {
+{ config, lib, ... }:
+lib.mkIf config.my.features.desktop.enable {
   programs.kitty = {
     enable = true;
     

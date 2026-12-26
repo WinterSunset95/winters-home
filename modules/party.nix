@@ -1,5 +1,5 @@
-{ pkgs, config, ... }: {
-
+{ lib, config, ... }:
+lib.mkIf config.my.features.rice.enable {
   programs.cava-bg = {
     enable = true;
 

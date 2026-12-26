@@ -1,4 +1,5 @@
-{ pkgs, config, ... }: {
+{ config, lib, ... }:
+lib.mkIf config.my.features.desktop.enable {
   programs.noctalia = {
     enable = true;
   };

@@ -37,6 +37,7 @@
   outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs:
     let
       lib = nixpkgs.lib;
+      supportedSystems = [ "x86_64-linux" "aarch64-linux" ];
 
       mkHome = system: modules:
         home-manager.lib.homeManagerConfiguration {
@@ -59,9 +60,9 @@
           nsticky.homeModules.default
           cava-bg.homeManagerModules.cava-bg
         ];
+        my.preset = lib.mkDefault "desktop";
       };
 
-      # Auto-discover every ./users/<name>.nix file
       userFiles = lib.filterAttrs
         (name: type: type == "regular" && lib.hasSuffix ".nix" name && name != "default.nix")
         (builtins.readDir ./users);
@@ -83,9 +84,8 @@
         )
         userFiles;
 
-      # For external repos defining a brand-new desktop user
-      mkDesktopUser = username: extraModules:
-        mkHome "x86_64-linux" (
+      mkDesktopUser = { username, system ? "x86_64-linux", modules ? [ ] }:
+        mkHome system (
           [
             desktopModule
             {
@@ -94,18 +94,19 @@
               home.stateVersion = lib.mkDefault "26.05";
             }
           ]
-          ++ extraModules
+          ++ modules
         );
 
-      # For external repos layering private config onto an existing ./users/<name>.nix
-      extendUser = username: extraModules:
-        mkHome "x86_64-linux" (
-          [ userModules.${username} ] ++ extraModules
-        );
+      extendUser = { username, system ? "x86_64-linux", modules ? [ ] }:
+        mkHome system ([ userModules.${username} ] ++ modules);
+
+      legacyPackages = lib.genAttrs supportedSystems (system: {
+        homeConfigurations = lib.mapAttrs (_: mod: mkHome system [ mod ]) userModules;
+      });
     in
     {
       lib = {
-        inherit mkHome mkDesktopUser extendUser;
+        inherit mkHome mkDesktopUser extendUser supportedSystems;
       };
 
       homeModules = {
@@ -114,7 +115,8 @@
         users = userModules;
       };
 
-      homeConfigurations = lib.mapAttrs (_: mod: mkHome "x86_64-linux" [ mod ]) userModules;
+      inherit legacyPackages;
+      homeConfigurations = legacyPackages."x86_64-linux".homeConfigurations;
 
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
         pkgs = import nixpkgs {
@@ -150,6 +152,7 @@
               extraSpecialArgs = { inherit inputs; };
               config = import ./hosts/droid.nix;
             };
+
             environment.packages = with pkgs; [
               git
               openssh
@@ -186,7 +189,6 @@
                   -o "KbdInteractiveAuthentication=no" \
                   -o "UsePAM=no"
               '')
-
             ];
           })
         ];

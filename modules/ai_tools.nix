@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, config, lib, ... }:
 let
   pythonEnv = pkgs.python3.withPackages (ps: with ps; [
     grip
@@ -6,7 +6,7 @@ let
     playwright
   ]);
 in
-{
+lib.mkIf config.my.features.ai.enable {
   home.packages = with pkgs; [
     pythonEnv
     aider-chat

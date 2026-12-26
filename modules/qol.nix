@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ config, lib, pkgs, ... }:
+lib.mkIf config.my.features.desktop.enable {
   home.packages = with pkgs; [
     nemo-with-extensions
     nemo-fileroller

@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ config, lib, pkgs, ... }:
+lib.mkIf config.my.features.desktop.enable {
   programs.feh = {
     enable = true;
   };

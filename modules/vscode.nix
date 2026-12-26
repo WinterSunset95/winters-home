@@ -1,4 +1,5 @@
-{ pkgs, config, ... }: {
+{ pkgs, lib, config, ... }:
+lib.mkIf config.my.features.dev.enable {
   programs.vscode = {
     enable = true;
     

@@ -1,4 +1,7 @@
 {
+  my.preset = "desktop";
+  my.features.gaming.enable = false;
+
   services.wayvnc = {
     enable = true;
     autoStart = true;

@@ -1,5 +1,7 @@
 { inputs, ... }:
 {
+  my.preset = "full";
+  
   programs.git.settings.user = {
     name = "Mark L F Tlau";
     email = "wintersunset95@gmail.com";

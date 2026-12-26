@@ -6,6 +6,11 @@
       ripgrep
       fd
       gnumake
+    ])
+    ++ lib.optionals (!config.my.isDroid && config.my.features.desktop.enable) [
+      pkgs.wl-clipboard
+    ]
+    ++ lib.optionals config.my.features.dev.enable (with pkgs; [
       gcc
       cargo
       svelte-language-server
@@ -16,10 +21,6 @@
       vtsls
       prettier
       gopls
-    ])
-    ++ lib.optionals (!config.my.isDroid) (with pkgs; [
-      # Will be installed only on desktops
-      wl-clipboard
     ]);
 
   home.shellAliases = {
@@ -29,7 +30,7 @@
 
   home.sessionVariables = {
     EDITOR = "nvim";
-  } // lib.optionalAttrs (!config.my.isDroid) {
+  } // lib.optionalAttrs config.my.features.dev.enable {
     NIX_SVELTE_PLUGIN_PATH = "${pkgs.svelte-language-server}/lib/node_modules/svelte-language-server/node_modules/typescript-svelte-plugin";
   };
 
