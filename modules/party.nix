@@ -3,16 +3,6 @@
   programs.cava-bg = {
     enable = true;
 
-    # # Declarative configuration (mirrors config.toml)
-    # settings = {
-    #   general.framerate = 60;
-    #   audio.bar_count = 150;
-    #   audio.height_scale = 0.7;
-    #   colors.use_gradient = true;
-    #   colors.extract_from_wallpaper = true;
-    #   xray.enabled = true;
-    # };
-
     # Systemd user service management
     systemd = {
       enable = true;

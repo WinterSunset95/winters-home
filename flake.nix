@@ -114,12 +114,6 @@
         users = userModules;
       };
 
-      homeConfigurations =
-        (lib.mapAttrs (_: mod: mkHome "x86_64-linux" [ mod ]) userModules)
-        // {
-          "droid" = mkHome "aarch64-linux" [ ./hosts/droid.nix ];
-        };
-
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
         pkgs = import nixpkgs {
           system = "aarch64-linux";

@@ -22,6 +22,4 @@
       realName = "Naua Tlau";
     };
   };
-
-  home.stateVersion = "26.05";
 }
