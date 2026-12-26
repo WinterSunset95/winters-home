@@ -148,6 +148,22 @@
               extraSpecialArgs = { inherit inputs; };
               config = import ./hosts/droid.nix;
             };
+            environment.packages = with pkgs; [
+              git
+              openssh
+              curl
+              which
+              procps
+              diffutils
+              findutils
+              util-linux
+              gnugrep
+              gnused
+              gnutar
+              gzip
+              bzip2
+              xz
+            ];
           })
         ];
       };
