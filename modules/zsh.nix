@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, lib, pkgs, ... }: {
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -14,8 +14,13 @@
 
     shellAliases = {
       ll = "ls -la";
-      update-sys = "sudo nixos-rebuild switch --flake .#trix";
-      update-home = "home-manager switch --flake ${config.home.homeDirectory}/.config/home-manager#${config.home.username}";
+      update-home =
+        if config.my.isDroid then
+          "nix-on-droid switch --flake ${config.my.repoPath}"
+        else
+          "home-manager switch --flake ${config.my.repoPath}#${config.home.username}";
+    } // lib.optionalAttrs (!config.my.isDroid) {
+      update-sys = "sudo nixos-rebuild switch --flake ${config.my.nixosRepoPath}";
     };
 
     oh-my-zsh = {

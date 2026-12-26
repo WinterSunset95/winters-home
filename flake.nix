@@ -1,5 +1,5 @@
 {
-  description = "Winter's home manager environment";
+  description = "Winter's generic Home Manager & Nix-on-Droid flake";
 
   nixConfig = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
@@ -36,13 +36,7 @@
 
   outputs = { self, nixpkgs, home-manager, nix-on-droid, nixcord, catppuccin, noctalia, nsticky, cava-bg, ... }@inputs:
     let
-      desktopModules = [
-        noctalia.homeModules.default
-        nixcord.homeModules.nixcord
-        catppuccin.homeModules.catppuccin
-        nsticky.homeModules.default
-        cava-bg.homeManagerModules.cava-bg
-      ];
+      lib = nixpkgs.lib;
 
       mkHome = system: modules:
         home-manager.lib.homeManagerConfiguration {
@@ -54,37 +48,78 @@
           inherit modules;
         };
 
-      homeModules = {
-        autumn = {
-          imports = [ ./hosts/autumn.nix ] ++ desktopModules;
-        };
-        steven = {
-          imports = [ ./hosts/steven.nix ] ++ desktopModules;
-        };
+      baseModule = ./modules/cli-shared.nix;
+
+      desktopModule = {
+        imports = [
+          ./profiles/desktop.nix
+          noctalia.homeModules.default
+          nixcord.homeModules.nixcord
+          catppuccin.homeModules.catppuccin
+          nsticky.homeModules.default
+          cava-bg.homeManagerModules.cava-bg
+        ];
       };
+
+      # Auto-discover every ./users/<name>.nix file
+      userFiles = lib.filterAttrs
+        (name: type: type == "regular" && lib.hasSuffix ".nix" name && name != "default.nix")
+        (builtins.readDir ./users);
+
+      userModules = lib.mapAttrs'
+        (file: _:
+          let
+            username = lib.removeSuffix ".nix" file;
+          in
+          lib.nameValuePair username {
+            imports = [
+              desktopModule
+              ./users/${file}
+            ];
+            home.username = lib.mkDefault username;
+            home.homeDirectory = lib.mkDefault "/home/${username}";
+            home.stateVersion = lib.mkDefault "26.05";
+          }
+        )
+        userFiles;
+
+      # For external repos defining a brand-new desktop user
+      mkDesktopUser = username: extraModules:
+        mkHome "x86_64-linux" (
+          [
+            desktopModule
+            {
+              home.username = lib.mkDefault username;
+              home.homeDirectory = lib.mkDefault "/home/${username}";
+              home.stateVersion = lib.mkDefault "26.05";
+            }
+          ]
+          ++ extraModules
+        );
+
+      # For external repos layering private config onto an existing ./users/<name>.nix
+      extendUser = username: extraModules:
+        mkHome "x86_64-linux" (
+          [ userModules.${username} ] ++ extraModules
+        );
     in
     {
-      # Exposed for downstream/private wrapper flakes
       lib = {
-        inherit mkHome;
+        inherit mkHome mkDesktopUser extendUser;
       };
-      inherit homeModules;
 
-      # Desktop Profiles
-      homeConfigurations."autumn" = mkHome "x86_64-linux" [
-        homeModules.autumn
-      ];
+      homeModules = {
+        base = baseModule;
+        desktop = desktopModule;
+        users = userModules;
+      };
 
-      homeConfigurations."steven" = mkHome "x86_64-linux" [
-        homeModules.steven
-      ];
+      homeConfigurations =
+        (lib.mapAttrs (_: mod: mkHome "x86_64-linux" [ mod ]) userModules)
+        // {
+          "droid" = mkHome "aarch64-linux" [ ./hosts/droid.nix ];
+        };
 
-      # Phone / Nix-on-Droid Profile
-      homeConfigurations."droid" = mkHome "aarch64-linux" [
-        ./hosts/droid.nix
-      ];
-
-      # Phone Profile (Nix-on-Droid aarch64)
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
         pkgs = import nixpkgs {
           system = "aarch64-linux";
@@ -96,7 +131,12 @@
             system.stateVersion = "24.05";
             user.shell = "${pkgs.zsh}/bin/zsh";
 
-            nix.package = (import nix-on-droid.inputs.nixpkgs { system = "aarch64-linux"; }).nix;
+            nix = {
+              package = (import nix-on-droid.inputs.nixpkgs { system = "aarch64-linux"; }).nix;
+              extraOptions = ''
+                experimental-features = nix-command flakes
+              '';
+            };
 
             home-manager = {
               useGlobalPkgs = true;
@@ -109,4 +149,3 @@
       };
     };
 }
-

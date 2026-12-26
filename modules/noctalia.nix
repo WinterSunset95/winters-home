@@ -2,5 +2,5 @@
   programs.noctalia = {
     enable = true;
   };
-  xdg.configFile."noctalia".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/noctalia";
+  xdg.configFile."noctalia".source = config.lib.file.mkOutOfStoreSymlink "${config.my.repoPath}/modules/noctalia";
 }

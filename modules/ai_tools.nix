@@ -17,5 +17,5 @@ in
     enableMcpIntegration = true;
   };
 
-  home.file.".aider.conf.yml".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/aider.config.yml";
+  home.file.".aider.conf.yml".source = config.lib.file.mkOutOfStoreSymlink "${config.my.repoPath}/modules/aider.config.yml";
 }

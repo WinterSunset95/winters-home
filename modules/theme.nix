@@ -54,7 +54,7 @@
   };
 
   # External Window Manager Configs
-  xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/niri";
-  xdg.configFile."awesome".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/awesome";
+  xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink "${config.my.repoPath}/modules/niri";
+  xdg.configFile."awesome".source = config.lib.file.mkOutOfStoreSymlink "${config.my.repoPath}/modules/awesome";
 
 }

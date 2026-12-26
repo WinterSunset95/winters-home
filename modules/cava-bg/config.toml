@@ -100,7 +100,6 @@ layers = []
 show_visualizer = true
 visualizer_as_parallax_layer = false
 visualizer_layer_index = 0
-profiles_dir = "/home/autumn/.config/cava-bg/parallax"
 profile_source = "wallpaper"
 
 [parallax.mouse]

@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./options.nix
     ./zsh.nix
     ./tmux.nix
     ./shell_tools.nix
@@ -22,3 +23,4 @@
     nix-direnv.enable = true;
   };
 }
+

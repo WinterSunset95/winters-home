@@ -1,6 +1,6 @@
 {
   imports = [
-    ../modules/cli-shared.nix     # Pulls in zsh, tmux, nvim, shell tools
+    ../modules/cli-shared.nix
     ../modules/browsers.nix
     ../modules/vscode.nix
     ../modules/performance.nix
@@ -15,11 +15,5 @@
     ../modules/ai_tools.nix
     ../modules/hacking.nix
   ];
-
-  home.username = "steven";
-  home.homeDirectory = "/home/steven";
-
-  my.email.accounts = {};
-
-  home.stateVersion = "26.05";
 }
+

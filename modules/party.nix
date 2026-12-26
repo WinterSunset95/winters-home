@@ -22,5 +22,5 @@
     };
   };
 
-  xdg.configFile."cava-bg".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/cava-bg";
+  xdg.configFile."cava-bg/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.my.repoPath}/modules/cava-bg/config.toml";
 }
