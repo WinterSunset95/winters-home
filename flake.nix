@@ -163,6 +163,27 @@
               gzip
               bzip2
               xz
+
+              (writeShellScriptBin "sshd-start" ''
+                set -euo pipefail
+                SSHD_DIR="$HOME/.ssh/sshd"
+                mkdir -p "$SSHD_DIR"
+                chmod 700 "$HOME/.ssh" "$SSHD_DIR"
+
+                if [ ! -f "$SSHD_DIR/ssh_host_ed25519_key" ]; then
+                  ${openssh}/bin/ssh-keygen -t ed25519 -f "$SSHD_DIR/ssh_host_ed25519_key" -N ""
+                fi
+
+                exec ${openssh}/bin/sshd -D -e \
+                  -o "HostKey=$SSHD_DIR/ssh_host_ed25519_key" \
+                  -o "Port=8022" \
+                  -o "PidFile=none" \
+                  -o "StrictModes=no" \
+                  -o "PubkeyAuthentication=yes" \
+                  -o "PasswordAuthentication=no" \
+                  -o "KbdInteractiveAuthentication=no" \
+                  -o "UsePAM=no"
+              '')
             ];
           })
         ];
